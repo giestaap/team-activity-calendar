@@ -1,0 +1,203 @@
+/* === CSS persis seperti kode kamu === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f9fafb;
+}
+
+#page-container {
+  display: flex;
+  height: 100vh;
+  max-width: 1400px;
+  margin: auto;
+  padding: 1rem 2rem;
+  gap: 2rem;
+}
+
+#calendar {
+  flex: 3;
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+#legend {
+  flex: 1;
+  height: 100%;
+}
+
+.info-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left; /* ✅ rata kiri */
+}
+
+#today-day {
+  font-size: 3rem;       /* ✅ sangat besar */
+  font-weight: 800;      /* ✅ tebal */
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+#today-date {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+#today-agenda {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.legend-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  text-align: left; /* ✅ legend rata kiri */
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-align: left; /* ✅ pastikan kiri juga */
+}
+
+.description {
+  font-style: italic;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.color-team1 {
+  background: #e74c3c;
+}
+
+.color-team2 {
+  background: #f1c40f;
+}
+
+/* Overlay form */
+#event-form-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  max-width: 90vw;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  padding: 1.5rem 2rem;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  display: none;
+}
+
+#event-form-overlay.active {
+  display: block;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.team1 {
+  background-color: #e74c3c; /* merah */
+}
+
+.team2 {
+  background-color: #f1c40f; /* kuning */
+}
+
+@media (max-width: 768px) {
+  #page-container {
+    flex-direction: column;
+    padding: 1rem;
+    height: auto; /* biar tidak fix 100vh */
+  }
+
+  #calendar,
+  #legend {
+    width: 100%;
+    flex: none;
+    margin-bottom: 1rem;
+  }
+
+  .info-card {
+    height: auto;
+    padding: 1.5rem;
+  }
+
+  #event-form-overlay {
+    width: 95%;
+    max-width: 95vw;
+    padding: 1rem 1.2rem;
+  }
+
+  #today-day {
+    font-size: 2rem; /* agar pas di layar kecil */
+    text-align: left;
+  }
+
+  .legend-item {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Toolbar FullCalendar agar jadi flex dan bisa scroll horizontal */
+  .fc-header-toolbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .fc-header-toolbar > * {
+    flex: 0 0 auto;
+  }
+
+  /* Perbaiki tombol agar ukurannya tidak terlalu besar dan rapat */
+  .fc-button {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  /* Atur lebar kalender supaya mengikuti isi dan bisa scroll horizontal */
+  #calendar {
+    overflow-x: auto;
+    overflow-y: auto;
+  }
+
+  /* Agar grid kalender tidak melebar melebihi container dan bisa di scroll */
+  .fc .fc-daygrid-day {
+    min-width: 6rem;
+  }
+}
